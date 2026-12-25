@@ -2,6 +2,13 @@ const API_BASE_KEY = 'sealbench_api_base';
 
 export function getApiBase() {
   try {
+    const params = new URLSearchParams(window.location.search);
+    const fromQuery = params.get('api');
+    if (fromQuery && fromQuery.trim()) {
+      const cleaned = fromQuery.trim().replace(/\/+$/, '');
+      localStorage.setItem(API_BASE_KEY, cleaned);
+      return cleaned;
+    }
     const saved = localStorage.getItem(API_BASE_KEY);
     if (saved && saved.trim()) return saved.trim().replace(/\/+$/, '');
   } catch {

@@ -1,0 +1,21 @@
+services:
+  backend:
+    build: ./backend
+    container_name: sealbench-backend
+    ports:
+      - "8000:8000"
+    environment:
+      - SEALBENCH_ENABLE_TRUSTMARK=true
+      - SEALBENCH_ENABLE_LPIPS=true
+      - SEALBENCH_TRUSTMARK_MODEL_TYPE=Q
+      - SEALBENCH_CORS_ORIGINS=http://localhost:5173,http://localhost:8080,http://127.0.0.1:8080
+    restart: unless-stopped
+
+  frontend:
+    build: ./frontend
+    container_name: sealbench-frontend
+    ports:
+      - "8080:80"
+    depends_on:
+      - backend
+    restart: unless-stopped

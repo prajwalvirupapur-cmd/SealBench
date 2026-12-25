@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: sealbench-backend
+    runtime: docker
+    rootDir: backend
+    dockerfilePath: ./Dockerfile
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: SEALBENCH_ENABLE_TRUSTMARK
+        value: "true"
+      - key: SEALBENCH_TRUSTMARK_MODEL_TYPE
+        value: "Q"
+      - key: SEALBENCH_ENABLE_LPIPS
+        value: "true"
+      - key: SEALBENCH_CORS_ORIGINS
+        value: "*"

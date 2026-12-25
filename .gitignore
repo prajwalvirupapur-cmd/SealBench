@@ -1,0 +1,31 @@
+# Python / Backend
+backend/.venv/
+backend/__pycache__/
+**/__pycache__/
+*.py[cod]
+.pytest_cache/
+backend/.env
+.env
+*.log
+
+# Model caches (downloaded automatically at runtime)
+backend/sealbench/models/
+*.ckpt
+*.pth
+*.safetensors
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/.env
+frontend/.env.local
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Temporary uploads
+tmp/
+uploads/
